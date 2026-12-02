@@ -18,6 +18,9 @@ concurrency:
 
 jobs:
   prepare:
+    # 只在上游仓库运行：fork 里没有 ARTEX_DOCKER_IMAGE / DOCKERHUB_* / VERCEL_TOKEN，推 v* 标签会在校验步骤
+    # 失败并触发失败通知；后续 job 都 needs: prepare，这里跳过后会一并跳过
+    if: github.repository == 'RuoJi6/ARTEX'
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.version.outputs.tag }}
